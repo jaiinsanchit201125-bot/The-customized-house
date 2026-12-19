@@ -185,3 +185,5 @@ textarea.field{min-height:70px;resize:vertical}
   .st-title b{font-size:.92rem}
   .colors{gap:7px}
 }
+@media (max-width:700px){.hide-sm{display:none}}
+@media (max-width:900px){.st-actions .btn-line.st-love{display:inline-flex}}
