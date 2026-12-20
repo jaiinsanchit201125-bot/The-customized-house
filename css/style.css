@@ -308,11 +308,24 @@ footer{background:var(--navy-2);color:#c3c8d3;padding:70px 0 28px}
 .policy .acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
 .policy .acts a{text-decoration:none}
 
-/* Love Lab heart */
-.links a.love-link{white-space:nowrap;color:#e0245e;font-weight:700;background:#ffe3ea;border-radius:999px;padding:7px 14px}
-.links a.love-link:after{display:none}
-.links a.love-link span{display:inline-block;animation:lhb 1.6s ease-in-out infinite}
-.love-heart{display:none;width:42px;height:42px;border-radius:50%;background:#ffe3ea;color:#e0245e;font-size:21px;line-height:1;align-items:center;justify-content:center;text-decoration:none;margin-left:auto;margin-right:4px;animation:lhb 1.6s ease-in-out infinite;flex:none}
-@keyframes lhb{0%,100%{transform:scale(1)}14%{transform:scale(1.18)}28%{transform:scale(1)}42%{transform:scale(1.12)}56%{transform:scale(1)}}
-@media (max-width:900px){.love-heart{display:inline-flex}}
-@media (prefers-reduced-motion:reduce){.love-heart,.links a.love-link span{animation:none}}
+/* Love Lab floating heart (sits above Instagram + WhatsApp) */
+.float-love{position:fixed;right:18px;bottom:150px;z-index:61;display:flex;align-items:center;gap:10px;text-decoration:none}
+.fl-heart{position:relative;width:58px;height:58px;border-radius:50%;display:grid;place-items:center;flex:none;background:linear-gradient(145deg,#ff6b8b,#ff2d55 55%,#d6004c);box-shadow:0 14px 30px -8px rgba(255,45,85,.7);animation:flbeat 1.8s ease-in-out infinite}
+.fl-heart svg{width:28px;height:28px}
+.fl-heart:before,.fl-heart:after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid #ff2d55;animation:flring 1.8s ease-out infinite;pointer-events:none}
+.fl-heart:after{animation-delay:.9s}
+.fl-new{position:absolute;top:-6px;right:-8px;background:#ffd84d;color:#1F2A44;font:800 9.5px/1 Inter,system-ui,sans-serif;font-style:normal;letter-spacing:.06em;padding:4px 6px;border-radius:999px;border:2px solid #fff}
+.fl-tag{background:#fff;border-radius:16px;padding:9px 14px;box-shadow:0 12px 28px -10px rgba(31,42,68,.35);border:1px solid #ffd3dd;display:flex;flex-direction:column;line-height:1.15;white-space:nowrap;transform-origin:right center;animation:fltag .5s .6s both}
+.fl-tag b{color:#d6004c;font-size:.92rem}
+.fl-tag small{color:#6b6b7a;font-size:.74rem}
+.float-love:hover .fl-heart{transform:scale(1.08)}
+@keyframes flbeat{0%,100%{transform:scale(1)}12%{transform:scale(1.14)}24%{transform:scale(1)}36%{transform:scale(1.09)}48%{transform:scale(1)}}
+@keyframes flring{0%{transform:scale(1);opacity:.8}100%{transform:scale(1.75);opacity:0}}
+@keyframes fltag{from{opacity:0;transform:translateX(12px) scale(.9)}to{opacity:1;transform:none}}
+@media (max-width:560px){
+  .float-love{bottom:146px}
+  .fl-heart{width:54px;height:54px}
+  .fl-tag{animation:fltagm 7s .8s both}
+}
+@keyframes fltagm{0%{opacity:0;transform:translateX(12px) scale(.9)}6%,88%{opacity:1;transform:none}100%{opacity:0;transform:translateX(12px) scale(.9);visibility:hidden}}
+@media (prefers-reduced-motion:reduce){.fl-heart,.fl-heart:before,.fl-heart:after,.fl-tag{animation:none}}
